@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Waterfall & V-Model vs Agile</title>
+    <meta name="description" content="Interactive presentation: Waterfall & V-Model vs Agile — strengths, limits, real results and when to choose each." />
+    <meta name="theme-color" content="#070a13" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Waterfall & V-Model vs Agile" />
+    <meta property="og:description" content="Interactive presentation: strengths, limits, real company results and when to choose each approach." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔁</text></svg>" />
+
+    <!-- Paint the dark background immediately: no white flash while JS loads -->
+    <style>
+      html, body { background: #070a13; margin: 0; }
+      #boot { position: fixed; inset: 0; display: grid; place-items: center; }
+      #boot i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(255,255,255,.12); border-top-color: #34d399; animation: boot-spin .8s linear infinite; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+    </style>
+
+    <!-- Fonts load without blocking the first paint (system fonts are used until they arrive) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" /></noscript>
+  </head>
+  <body>
+    <div id="root"><div id="boot"><i></i></div></div>
+    <noscript><p style="color:#e9edf6;font-family:sans-serif;text-align:center;margin-top:40vh">Please enable JavaScript to view the presentations.</p></noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
