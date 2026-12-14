@@ -991,6 +991,69 @@ function S17() {
 }
 
 /* ============================================================
+   18 · QUICK QUIZ (MCQ)
+   ============================================================ */
+const MCQ = [
+  { q: 'In Waterfall, when does the customer first see working software?',
+    o: ['After the first sprint', 'At the very end of the project', 'During the design phase', 'Every two weeks'], a: 1 },
+  { q: 'What is the key idea of the V-Model?',
+    o: ['No documentation at all', 'Each development phase is paired with a test level', 'Short sprints of 1–4 weeks', 'Deploying many times a day'], a: 1 },
+  { q: 'How long does a typical Agile sprint last?',
+    o: ['1 day', '1–4 weeks', '6 months', '1–2 years'], a: 1 },
+  { q: 'Which project fits the V-Model best?',
+    o: ['A startup testing a new app idea', 'A small marketing website', 'Pacemaker (medical device) software', 'A weekend hackathon prototype'], a: 2 },
+]
+
+function S18() {
+  const [picked, setPicked] = useState(Array(MCQ.length).fill(null))
+  const answered = picked.filter((p) => p !== null).length
+  const score = picked.filter((p, i) => p === MCQ[i].a).length
+  return (
+    <Slide kicker="Check your understanding" title="Quick quiz" sub="Four questions — click an answer to reveal it." accent={VIOLET}>
+      <Stagger className="grid2" stagger={0.1} style={{ gap: 20 }}>
+        {MCQ.map((m, i) => (
+          <Item key={i} className="card" style={{ padding: '18px 22px' }}>
+            <div className="row" style={{ gap: 12, alignItems: 'baseline', marginBottom: 12 }}>
+              <span className="mono" style={{ color: VIOLET, fontSize: 18 }}>Q{i + 1}</span>
+              <span style={{ fontSize: 21, fontWeight: 600, lineHeight: 1.3 }}>{m.q}</span>
+            </div>
+            <div className="grid2" style={{ gap: 8 }}>
+              {m.o.map((opt, j) => {
+                const done = picked[i] !== null
+                const right = j === m.a
+                const chosen = picked[i] === j
+                const c = done && right ? 'var(--green)' : done && chosen ? 'var(--red)' : null
+                return (
+                  <button key={j} className="btn" disabled={done}
+                    onClick={() => setPicked(picked.map((p, k) => (k === i ? j : p)))}
+                    style={{ fontSize: 16, padding: '9px 12px', textAlign: 'left', display: 'flex', alignItems: 'center', gap: 8,
+                      cursor: done ? 'default' : 'pointer', opacity: done && !right && !chosen ? 0.45 : 1,
+                      ...(c ? { borderColor: c, background: `color-mix(in srgb, ${c} 18%, transparent)` } : null) }}>
+                    <span className="mono muted" style={{ fontSize: 14 }}>{'ABCD'[j]}</span>
+                    <span style={{ flex: 1 }}>{opt}</span>
+                    {c && <span style={{ width: 18, height: 18, color: c, flex: 'none' }}>{right ? Icons.check : Icons.cross}</span>}
+                  </button>
+                )
+              })}
+            </div>
+          </Item>
+        ))}
+      </Stagger>
+      <div className="row" style={{ marginTop: 22, alignItems: 'center', justifyContent: 'space-between' }}>
+        <span style={{ fontSize: 22 }}>
+          {answered === MCQ.length
+            ? <>Score: <b style={{ color: score === MCQ.length ? 'var(--green)' : VIOLET }}>{score} / {MCQ.length}</b>{score === MCQ.length && ' — perfect!'}</>
+            : <span className="muted">{answered} / {MCQ.length} answered</span>}
+        </span>
+        {answered > 0 && (
+          <button className="btn" style={{ '--accent': VIOLET, fontSize: 16 }} onClick={() => setPicked(Array(MCQ.length).fill(null))}>Reset</button>
+        )}
+      </div>
+    </Slide>
+  )
+}
+
+/* ============================================================
    DECK DEFINITION  (speaker: index in TEAM, notes: what to say)
    ============================================================ */
 const deck = {
@@ -1033,6 +1096,8 @@ const deck = {
       notes: 'Live demo: click the scenarios. Startup app → Agile. Pacemaker software → V-Model. Small fixed-spec website → Waterfall. Then toggle some answers to show how the recommendation changes. When scores are close, a hybrid is a good answer.' },
     { title: 'Conclusion', speaker: 3, Component: S17,
       notes: 'Four takeaways: no silver bullet; stable and critical projects fit classic models; uncertain and fast projects fit Agile; hybrids are common in real companies. Thank the audience and take questions.' },
+    { title: 'Quick quiz', speaker: 3, Component: S18,
+      notes: 'Ask the audience each question and let them vote by raising hands before clicking. Answers: Q1 B (only at the end), Q2 B (each phase paired with a test level), Q3 B (1–4 weeks), Q4 C (pacemaker software). Show the final score.' },
   ],
 }
 
